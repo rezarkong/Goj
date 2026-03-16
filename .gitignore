@@ -1,0 +1,11 @@
+.env
+.env.local
+.DS_Store
+*.log
+tmp/
+code/**
+!code/.gitkeep
+.idea/
+.git/
+test/email_test.go
+test/gorm_mysql_test.go

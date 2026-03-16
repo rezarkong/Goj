@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OJ 控制台</title>
+    <link rel="stylesheet" href="/app/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>OJ 控制台</h1>
+      <div class="row">
+        <input id="baseUrl" placeholder="API Base URL（默认同源）" />
+        <button id="saveBaseUrlBtn">保存</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>认证</h2>
+        <div class="row">
+          <input id="username" placeholder="username" />
+          <input id="password" type="password" placeholder="password" />
+          <button id="loginBtn">登录</button>
+          <button id="logoutBtn">登出</button>
+        </div>
+        <div class="row">
+          <input id="regEmail" placeholder="email" />
+          <button id="sendCodeBtn">发验证码</button>
+          <input id="regCode" placeholder="code" />
+          <input id="regPhone" placeholder="phone(可选)" />
+          <button id="registerBtn">注册</button>
+        </div>
+        <div id="authState" class="muted"></div>
+      </section>
+
+      <section class="card">
+        <h2>题目列表</h2>
+        <div class="row">
+          <input id="problemKeyword" placeholder="关键词" />
+          <button id="loadProblemsBtn">查询</button>
+        </div>
+        <div id="problemList" class="list"></div>
+      </section>
+
+      <section class="card">
+        <h2>题目详情</h2>
+        <div class="row">
+          <input id="problemIdentity" placeholder="problem identity" />
+          <button id="loadProblemDetailBtn">加载详情</button>
+        </div>
+        <pre id="problemDetail" class="json"></pre>
+      </section>
+
+      <section class="card">
+        <h2>提交代码</h2>
+        <div class="row">
+          <input id="submitProblemId" placeholder="problem identity" />
+          <select id="submitType" title="代码类型">
+            <option value="1" selected>C</option>
+            <option value="2">C++</option>
+            <option value="3">Java</option>
+            <option value="4">Python</option>
+            <option value="5">C#</option>
+            <option value="6">Golang</option>
+            <option value="7">PHP</option>
+            <option value="8">Rust</option>
+          </select>
+          <input id="idempotencyKey" placeholder="Idempotency-Key（可选）" />
+          <button id="submitBtn">提交</button>
+        </div>
+        <textarea id="code" rows="12" spellcheck="false">package main
+
+import "fmt"
+
+func main() {
+  var a, b int
+  fmt.Scan(&a, &b)
+  fmt.Println(a + b)
+}
+</textarea>
+        <div id="submitResult" class="muted"></div>
+      </section>
+
+      <section class="card">
+        <h2>提交查询</h2>
+        <div class="row">
+          <input id="submitIdentity" placeholder="submit identity" />
+          <button id="loadSubmitDetailBtn">查详情</button>
+          <button id="loadSubmitListBtn">查列表</button>
+        </div>
+        <pre id="submitView" class="json"></pre>
+      </section>
+
+      <section class="card">
+        <h2>管理员指标</h2>
+        <div class="row">
+          <button id="loadQueueMetricsBtn">队列指标</button>
+          <button id="loadAppMetricsBtn">App 指标</button>
+        </div>
+        <pre id="metricsView" class="json"></pre>
+      </section>
+
+      <section class="card">
+        <h2>日志</h2>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+
+    <script src="/app/app.js"></script>
+  </body>
+</html>
